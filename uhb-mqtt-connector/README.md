@@ -8,7 +8,12 @@ This Home Assistant App sends specified states collected by Home Assistant to a 
 
 The App reads the configuration from the file `ha_exporter.json5` in the App 
 configuration directory. An example configuration is provided below. The 
-`logging` section is optional.
+`logging` section is optional. It takes a Python
+[`logging.config.dictConfig`](https://docs.python.org/3/library/logging.config.html#logging-config-dictschema)
+dictionary. Without it, messages of level INFO and above (connections, lost
+connections, reconnects, dropped messages) are written to the app log. Set the
+level of the `uhb.ha-mqtt-connector` logger to `DEBUG` to also log every sent
+message (topic only).
 
 ```
 {

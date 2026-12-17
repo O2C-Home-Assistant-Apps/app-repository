@@ -1,3 +1,10 @@
+# 0.3.7
+## Fixed bugs
+- The connector now also reconnects when the Home Assistant connection is closed abnormally instead of exiting
+- Fixed the data transfer stopping for good (while the app kept running) when the MQTT connection was lost while a message was being sent
+- Reconnects to the MQTT broker now back off even when the broker was never reached
+- Without a `logging` section the connector now logs at INFO level to the app log; previously its own log messages were silently discarded
+***
 # 0.3.6
 ## Dependency changes
 - Updated websockets to 17.4
