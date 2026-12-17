@@ -1,3 +1,59 @@
+# 0.8.0
+## Breaking Changes
+- Im Standalone-Betrieb per docker-compose gehört das Token jetzt in eine `.env`-Datei (Vorlage `.env.example`), und die App ist nur noch über `127.0.0.1:9150` erreichbar.
+## Features
+- Das Dashboard können alle Home-Assistant-Nutzer verwenden, die Einstellungen zu Sensoren, Preisen und Datenübertragung dürfen nur Administratoren ändern.
+- Sendet ein Sensor unmögliche Leistungswerte (z. B. durch einen verrutschten WattWächter-Lesekopf), zeigen die Dashboards einen Hinweis mit Tipps zur Behebung an.
+- Die Datenübertragung schreibt ihre Verbindungsereignisse jetzt ins App-Protokoll, und in den Einstellungen lässt sich eine ausführliche Protokollierung zuschalten, um Abbrüche zu untersuchen.
+## Fixed bugs
+- Springt ein Zähler unplausibel hoch (z. B. ein Integral-Helfer nach einem falschen Leistungswert), rechnet die App den Sprung aus allen Auswertungen heraus und zeigt einen eigenen Hinweis mit Tipps zur Behebung an.
+- Die App ist unter Home Assistant OS nur noch über Ingress erreichbar und gegen Cross-Site-Anfragen geschützt.
+- Der API-Schlüssel für die Datenübertragung wird nicht mehr an den Browser ausgeliefert, und die Übertragung läuft immer verschlüsselt zum festen Broker.
+- {'Die Dashboards laden schneller': 'Die Karten teilen sich die Verlaufsdaten aus Home Assistant, statt sie jeweils einzeln abzufragen, und die Hinweise laden erst, wenn die sichtbaren Karten ihre Daten haben.'}
+- Zeiträume, in denen Home Assistant wegen gleichbleibender Leistung keinen neuen Messwert speichert, werden nicht mehr als 0 W oder Datenlücke gewertet, sondern mit dem zuletzt gültigen Wert berechnet (Energiewalze, Heatmap, Grundlast, Lastgang).
+- Mehrere installierte Instanzen der App (z. B. eine Dev-Version neben der regulären) teilen sich im Browser keine Anzeige-Einstellungen, Hinweise und zwischengespeicherten Werte mehr.
+## Dependency updates
+- Updated vue-router to 5.7.1
+- Updated vue-router to 5.5.3
+- Updated vue-router to 5.5.1
+- Updated vue to 3.5.47
+- Updated vue to 3.5.46
+- Updated vue to 3.5.45
+- Updated vue-i18n to 11.5.0
+- Updated vue-i18n to 11.4.24
+- Updated vue-i18n to 11.4.23
+- Updated vue-i18n to 11.4.20
+- Updated vitest to 5.1.2
+- Updated vitest to 5.1.1
+- Updated vitest to 5.1.0
+- Updated @vitejs/plugin-vue to 6.1.1
+- Updated @vitejs/plugin-vue to 6.0.11
+- Updated vite to 8.4.2
+- Updated vite to 8.4.0
+- Updated vite to 8.3.8
+- Updated @tailwindcss/postcss to 4.3.5
+- Updated tailwindcss to 4.3.5
+- Updated postcss to 8.5.35
+- Updated postcss to 8.5.34
+- Updated postcss to 8.5.33
+- Updated  to 
+- Updated  to 
+- Updated  to 
+- Updated node to 
+- Updated node to 
+- Updated node to 
+- Updated node to 
+- Updated gitlab.informatik.uni-bremen.de:5005/home-assistant/addon-uhb-mqtt-connector/app-uhb-mqtt-connector to 0.3.7
+- Updated gitlab.informatik.uni-bremen.de:5005/home-assistant/addon-uhb-mqtt-connector/app-uhb-mqtt-connector to 0.3.7
+- Updated gitlab.informatik.uni-bremen.de:5005/home-assistant/addon-uhb-mqtt-connector/app-uhb-mqtt-connector to 0.3.6
+- Updated gitlab.informatik.uni-bremen.de:5005/home-assistant/addon-uhb-mqtt-connector/app-uhb-mqtt-connector to 0.3.6
+## Documentation
+- Die Dokumentation beschreibt, welche Daten die App im Browser zwischenspeichert, und abgelaufene Kopien werden jetzt gelöscht.
+## Internal changes
+- Das Versionsskript für die Release-Pipeline wurde wiederhergestellt.
+- Python-Abhängigkeiten werden über eine Lock-Datei mit Hashes installiert (`scripts/lock_python_deps.sh`).
+- Der Server-Timing-Header weist jetzt auch die Zeit der Plausibilitätsprüfung und der Admin-Abfrage aus, und `scripts/measure_load.js` wertet die Ladezeit einer Seite im Browser aus.
+***
 # 0.7.0
 ## Features
 - „Dein Tag/Woche/Monat im Vergleich“ zeigt jetzt wie der eigene Zeitraum eine Prognoselinie bis zum Periodenende.

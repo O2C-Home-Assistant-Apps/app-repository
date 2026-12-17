@@ -1,7 +1,7 @@
 # Home Assistant App Configuration
 name: "Living-Energy"
 description: "Energy management app for Home Assistant"
-version: "0.7.0"
+version: "0.8.0"
 slug: "living-energy"
 url: "https://gitlab.informatik.uni-bremen.de/home-assistant/addon-living-energy"
 image: "gitlab.informatik.uni-bremen.de:5005/home-assistant/addon-living-energy/{arch}"
@@ -15,10 +15,15 @@ homeassistant_api: true
 # Ingress proxy (sidebar panel). We deliberately do NOT publish 9150 on the
 # host: the API re-serves token-privileged HA data (location, entities, config)
 # and has no auth of its own, so a raw published port would let anyone on the
-# LAN read it. uvicorn still binds 0.0.0.0 inside the container; only the
-# Supervisor's ingress proxy can reach it.
+# LAN read it. uvicorn still binds 0.0.0.0 inside the container, which other
+# containers on the Supervisor's internal network could reach — so the app
+# itself answers only the Ingress proxy's address (see _ingress_only in
+# app-core/app/main.py; INGRESS_ALLOWED_IPS overrides it).
 ingress: true
 ingress_port: 9150
+# Every HA user sees the panel and can use the dashboards; changing the
+# installation's settings is restricted to HA admins inside the app
+# (app-core/app/core/access.py).
 panel_admin: false
 panel_icon: "mdi:chart-line"
 map:
