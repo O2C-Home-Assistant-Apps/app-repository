@@ -1,3 +1,9 @@
+# 0.8.1
+## Fixed bugs
+- Die Einstellungen öffnen nicht mehr erst, wenn die Dashboards fertig geladen haben, und die Verlaufsauswertungen rechnen deutlich schneller.
+## Dependency updates
+- Updated vite to 8.4.3
+***
 # 0.8.0
 ## Breaking Changes
 - Im Standalone-Betrieb per docker-compose gehört das Token jetzt in eine `.env`-Datei (Vorlage `.env.example`), und die App ist nur noch über `127.0.0.1:9150` erreichbar.
