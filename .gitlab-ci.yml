@@ -8,7 +8,7 @@ stages:
 
 update-job:
   stage: update-apps
-  image: ghcr.io/catthehacker/ubuntu:act-latest@sha256:62d572b92f9f32d3427b6d220ad1f9dca9c7b6ffad37d295425037dbff78abaf
+  image: ghcr.io/catthehacker/ubuntu:act-latest@sha256:4a99dd4e1a263e00f67fd49c32ccb82f1f9eb23aa02a942b3810d017dcec0d72
   before_script:
     - pip install --break-system-packages semver~=3.0.0
   script:
